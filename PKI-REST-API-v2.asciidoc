@@ -87,7 +87,408 @@ $ curl --cacert ./ca_signing.crt --cert ca_admin_cert.p12:Secret.123 --cert-type
 [%collapsible]
 ====
 ----
-$ curl -v --cacert ./ca_signing.crt -b session_cookie  https://$HOSTNAME:8443/ca/v2/account/logout
+$ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/account/logout
 ----
 ====
+
+| `/<app>/v2/audit`
+| `GET`
+| None
+| 200
+| ca, kra, ocsp, tks, tps
+|
+.Show
+[%collapsible]
+====
+----
+$ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/audit
+{
+  "bufferSize" : 512,
+  "Status" : "Enabled",
+  "Signed" : false,
+  "Interval" : 5,
+  "Events" : {
+    "ACCESS_SESSION_ESTABLISH" : "enabled",
+    "ACCESS_SESSION_TERMINATED" : "enabled",
+    "ASYMKEY_GENERATION_REQUEST" : "disabled",
+    "ASYMKEY_GENERATION_REQUEST_PROCESSED" : "disabled",
+    "AUDIT_LOG_DELETE" : "disabled",
+    "AUDIT_LOG_SHUTDOWN" : "disabled",
+    "AUDIT_LOG_SIGNING" : "enabled",
+    "AUDIT_LOG_STARTUP" : "enabled",
+    "AUTH" : "enabled",
+    "AUTHORITY_CONFIG" : "enabled",
+    "AUTHZ" : "enabled",
+    "CERT_PROFILE_APPROVAL" : "enabled",
+    "CERT_REQUEST_PROCESSED" : "enabled",
+    "CERT_SIGNING_INFO" : "enabled",
+    "CERT_STATUS_CHANGE_REQUEST" : "enabled",
+    "CERT_STATUS_CHANGE_REQUEST_PROCESSED" : "enabled",
+    "CIMC_CERT_VERIFICATION" : "disabled",
+    "CLIENT_ACCESS_SESSION_ESTABLISH" : "enabled",
+    "CLIENT_ACCESS_SESSION_TERMINATED" : "enabled",
+    "CMC_ID_POP_LINK_WITNESS" : "disabled",
+    "CMC_PROOF_OF_IDENTIFICATION" : "disabled",
+    "CMC_REQUEST_RECEIVED" : "enabled",
+    "CMC_RESPONSE_SENT" : "enabled",
+    "CMC_SIGNED_REQUEST_SIG_VERIFY" : "enabled",
+    "CMC_USER_SIGNED_REQUEST_SIG_VERIFY" : "enabled",
+    "COMPUTE_RANDOM_DATA_REQUEST" : "disabled",
+    "COMPUTE_RANDOM_DATA_REQUEST_PROCESSED" : "disabled",
+    "COMPUTE_SESSION_KEY_REQUEST" : "disabled",
+    "COMPUTE_SESSION_KEY_REQUEST_PROCESSED" : "disabled",
+    "CONFIG_ACL" : "enabled",
+    "CONFIG_AUTH" : "enabled",
+    "CONFIG_CERT_POLICY" : "disabled",
+    "CONFIG_CERT_PROFILE" : "enabled",
+    "CONFIG_CRL_PROFILE" : "enabled",
+    "CONFIG_DRM" : "disabled",
+    "CONFIG_ENCRYPTION" : "enabled",
+    "CONFIG_OCSP_PROFILE" : "disabled",
+    "CONFIG_ROLE" : "enabled",
+    "CONFIG_SERIAL_NUMBER" : "enabled",
+    "CONFIG_SIGNED_AUDIT" : "enabled",
+    "CONFIG_TOKEN_AUTHENTICATOR" : "disabled",
+    "CONFIG_TOKEN_CONNECTOR" : "disabled",
+    "CONFIG_TOKEN_GENERAL" : "disabled",
+    "CONFIG_TOKEN_MAPPING_RESOLVER" : "disabled",
+    "CONFIG_TOKEN_PROFILE" : "disabled",
+    "CONFIG_TOKEN_RECORD" : "disabled",
+    "CONFIG_TRUSTED_PUBLIC_KEY" : "enabled",
+    "CRL_RETRIEVAL" : "disabled",
+    "CRL_SIGNING_INFO" : "enabled",
+    "CRL_VALIDATION" : "disabled",
+    "DELTA_CRL_GENERATION" : "enabled",
+    "DELTA_CRL_PUBLISHING" : "disabled",
+    "DIVERSIFY_KEY_REQUEST" : "disabled",
+    "DIVERSIFY_KEY_REQUEST_PROCESSED" : "disabled",
+    "ENCRYPT_DATA_REQUEST" : "disabled",
+    "ENCRYPT_DATA_REQUEST_PROCESSED" : "disabled",
+    "FULL_CRL_GENERATION" : "enabled",
+    "FULL_CRL_PUBLISHING" : "disabled",
+    "INTER_BOUNDARY" : "disabled",
+    "KEY_GEN_ASYMMETRIC" : "enabled",
+    "KEY_RECOVERY_AGENT_LOGIN" : "disabled",
+    "KEY_RECOVERY_REQUEST" : "disabled",
+    "KEY_STATUS_CHANGE" : "disabled",
+    "LOG_PATH_CHANGE" : "enabled",
+    "NON_PROFILE_CERT_REQUEST" : "disabled",
+    "OCSP_ADD_CA_REQUEST" : "disabled",
+    "OCSP_ADD_CA_REQUEST_PROCESSED" : "disabled",
+    "OCSP_GENERATION" : "enabled",
+    "OCSP_REMOVE_CA_REQUEST" : "disabled",
+    "OCSP_REMOVE_CA_REQUEST_PROCESSED" : "disabled",
+    "OCSP_SIGNING_INFO" : "enabled",
+    "PROFILE_CERT_REQUEST" : "enabled",
+    "PROOF_OF_POSSESSION" : "enabled",
+    "RANDOM_GENERATION" : "enabled",
+    "ROLE_ASSUME" : "enabled",
+    "SCHEDULE_CRL_GENERATION" : "enabled",
+    "SECURITY_DATA_ARCHIVAL_REQUEST" : "disabled",
+    "SECURITY_DATA_ARCHIVAL_REQUEST_PROCESSED" : "disabled",
+    "SECURITY_DATA_EXPORT_KEY" : "disabled",
+    "SECURITY_DATA_INFO" : "disabled",
+    "SECURITY_DATA_RECOVERY_REQUEST" : "disabled",
+    "SECURITY_DATA_RECOVERY_REQUEST_PROCESSED" : "disabled",
+    "SECURITY_DATA_RECOVERY_REQUEST_STATE_CHANGE" : "disabled",
+    "SECURITY_DOMAIN_UPDATE" : "enabled",
+    "SELFTESTS_EXECUTION" : "enabled",
+    "SERVER_SIDE_KEYGEN_ENROLL_KEYGEN_REQUEST" : "disabled",
+    "SERVER_SIDE_KEYGEN_ENROLL_KEYGEN_REQUEST_PROCESSED" : "disabled",
+    "SERVER_SIDE_KEYGEN_ENROLL_KEY_RETRIEVAL_REQUEST" : "disabled",
+    "SERVER_SIDE_KEYGEN_ENROLL_KEY_RETRIEVAL_REQUEST_PROCESSED" : "disabled",
+    "SERVER_SIDE_KEYGEN_REQUEST" : "enabled",
+    "SERVER_SIDE_KEYGEN_REQUEST_PROCESSED" : "enabled",
+    "SYMKEY_GENERATION_REQUEST" : "disabled",
+    "SYMKEY_GENERATION_REQUEST_PROCESSED" : "disabled",
+    "TOKEN_APPLET_UPGRADE" : "disabled",
+    "TOKEN_AUTH" : "disabled",
+    "TOKEN_CERT_ENROLLMENT" : "disabled",
+    "TOKEN_CERT_RENEWAL" : "disabled",
+    "TOKEN_CERT_RETRIEVAL" : "disabled",
+    "TOKEN_CERT_STATUS_CHANGE_REQUEST" : "disabled",
+    "TOKEN_FORMAT" : "disabled",
+    "TOKEN_KEY_CHANGEOVER" : "disabled",
+    "TOKEN_KEY_CHANGEOVER_REQUIRED" : "disabled",
+    "TOKEN_KEY_RECOVERY" : "disabled",
+    "TOKEN_KEY_SANITY_CHECK" : "disabled",
+    "TOKEN_OP_REQUEST" : "disabled",
+    "TOKEN_PIN_RESET" : "disabled",
+    "TOKEN_STATE_CHANGE" : "disabled"
+  }
+}
+
+----
+====
+
+| `/<app>/v2/audit`
+| `PATCH`
+| None
+| 200
+| ca, kra, ocsp, tks, tps
+|
+.Show
+[%collapsible]
+====
+----
+$ curl --cacert ./ca_signing.crt -b session_cookie --json @audit.json -X PATCH https://$HOSTNAME:8443/ca/v2/audit
+{
+  "bufferSize" : 512,
+  "Status" : "Enabled",
+  "Signed" : false,
+  "Interval" : 100,
+  "Events" : {
+    "ACCESS_SESSION_ESTABLISH" : "enabled",
+    "ACCESS_SESSION_TERMINATED" : "disabled",
+    "ASYMKEY_GENERATION_REQUEST" : "disabled",
+    "ASYMKEY_GENERATION_REQUEST_PROCESSED" : "disabled",
+    "AUDIT_LOG_DELETE" : "disabled",
+    "AUDIT_LOG_SHUTDOWN" : "disabled",
+    "AUDIT_LOG_STARTUP" : "disabled",
+    "AUTH" : "disabled",
+    "AUTHORITY_CONFIG" : "disabled",
+    "AUTHZ" : "disabled",
+    "CERT_PROFILE_APPROVAL" : "disabled",
+    "CERT_REQUEST_PROCESSED" : "disabled",
+    "CERT_SIGNING_INFO" : "disabled",
+    "CERT_STATUS_CHANGE_REQUEST" : "disabled",
+    "CERT_STATUS_CHANGE_REQUEST_PROCESSED" : "disabled",
+    "CIMC_CERT_VERIFICATION" : "disabled",
+    "CLIENT_ACCESS_SESSION_ESTABLISH" : "disabled",
+    "CLIENT_ACCESS_SESSION_TERMINATED" : "disabled",
+    "CMC_ID_POP_LINK_WITNESS" : "disabled",
+    "CMC_PROOF_OF_IDENTIFICATION" : "disabled",
+    "CMC_REQUEST_RECEIVED" : "disabled",
+    "CMC_RESPONSE_SENT" : "disabled",
+    "CMC_SIGNED_REQUEST_SIG_VERIFY" : "disabled",
+    "CMC_USER_SIGNED_REQUEST_SIG_VERIFY" : "disabled",
+    "COMPUTE_RANDOM_DATA_REQUEST" : "disabled",
+    "COMPUTE_RANDOM_DATA_REQUEST_PROCESSED" : "disabled",
+    "COMPUTE_SESSION_KEY_REQUEST" : "disabled",
+    "COMPUTE_SESSION_KEY_REQUEST_PROCESSED" : "disabled",
+    "CONFIG_ACL" : "disabled",
+    "CONFIG_AUTH" : "disabled",
+    "CONFIG_CERT_POLICY" : "disabled",
+    "CONFIG_CERT_PROFILE" : "disabled",
+    "CONFIG_CRL_PROFILE" : "disabled",
+    "CONFIG_DRM" : "disabled",
+    "CONFIG_ENCRYPTION" : "disabled",
+    "CONFIG_OCSP_PROFILE" : "disabled",
+    "CONFIG_ROLE" : "disabled",
+    "CONFIG_SERIAL_NUMBER" : "disabled",
+    "CONFIG_SIGNED_AUDIT" : "disabled",
+    "CONFIG_TOKEN_AUTHENTICATOR" : "disabled",
+    "CONFIG_TOKEN_CONNECTOR" : "disabled",
+    "CONFIG_TOKEN_GENERAL" : "disabled",
+    "CONFIG_TOKEN_MAPPING_RESOLVER" : "disabled",
+    "CONFIG_TOKEN_PROFILE" : "disabled",
+    "CONFIG_TOKEN_RECORD" : "disabled",
+    "CONFIG_TRUSTED_PUBLIC_KEY" : "disabled",
+    "CRL_RETRIEVAL" : "disabled",
+    "CRL_SIGNING_INFO" : "disabled",
+    "CRL_VALIDATION" : "disabled",
+    "DELTA_CRL_GENERATION" : "disabled",
+    "DELTA_CRL_PUBLISHING" : "disabled",
+    "DIVERSIFY_KEY_REQUEST" : "disabled",
+    "DIVERSIFY_KEY_REQUEST_PROCESSED" : "disabled",
+    "ENCRYPT_DATA_REQUEST" : "disabled",
+    "ENCRYPT_DATA_REQUEST_PROCESSED" : "disabled",
+    "FULL_CRL_GENERATION" : "disabled",
+    "FULL_CRL_PUBLISHING" : "disabled",
+    "INTER_BOUNDARY" : "disabled",
+    "KEY_GEN_ASYMMETRIC" : "disabled",
+    "KEY_RECOVERY_AGENT_LOGIN" : "disabled",
+    "KEY_RECOVERY_REQUEST" : "disabled",
+    "KEY_STATUS_CHANGE" : "disabled",
+    "LOG_PATH_CHANGE" : "disabled",
+    "NON_PROFILE_CERT_REQUEST" : "disabled",
+    "OCSP_ADD_CA_REQUEST" : "disabled",
+    "OCSP_ADD_CA_REQUEST_PROCESSED" : "disabled",
+    "OCSP_GENERATION" : "disabled",
+    "OCSP_REMOVE_CA_REQUEST" : "disabled",
+    "OCSP_REMOVE_CA_REQUEST_PROCESSED" : "disabled",
+    "OCSP_SIGNING_INFO" : "disabled",
+    "PROFILE_CERT_REQUEST" : "disabled",
+    "PROOF_OF_POSSESSION" : "disabled",
+    "RANDOM_GENERATION" : "disabled",
+    "ROLE_ASSUME" : "disabled",
+    "SCHEDULE_CRL_GENERATION" : "disabled",
+    "SECURITY_DATA_ARCHIVAL_REQUEST" : "disabled",
+    "SECURITY_DATA_ARCHIVAL_REQUEST_PROCESSED" : "disabled",
+    "SECURITY_DATA_EXPORT_KEY" : "disabled",
+    "SECURITY_DATA_INFO" : "disabled",
+    "SECURITY_DATA_RECOVERY_REQUEST" : "disabled",
+    "SECURITY_DATA_RECOVERY_REQUEST_PROCESSED" : "disabled",
+    "SECURITY_DATA_RECOVERY_REQUEST_STATE_CHANGE" : "disabled",
+    "SECURITY_DOMAIN_UPDATE" : "disabled",
+    "SELFTESTS_EXECUTION" : "disabled",
+    "SERVER_SIDE_KEYGEN_ENROLL_KEYGEN_REQUEST" : "disabled",
+    "SERVER_SIDE_KEYGEN_ENROLL_KEYGEN_REQUEST_PROCESSED" : "disabled",
+    "SERVER_SIDE_KEYGEN_ENROLL_KEY_RETRIEVAL_REQUEST" : "disabled",
+    "SERVER_SIDE_KEYGEN_ENROLL_KEY_RETRIEVAL_REQUEST_PROCESSED" : "disabled",
+    "SERVER_SIDE_KEYGEN_REQUEST" : "disabled",
+    "SERVER_SIDE_KEYGEN_REQUEST_PROCESSED" : "disabled",
+    "SYMKEY_GENERATION_REQUEST" : "disabled",
+    "SYMKEY_GENERATION_REQUEST_PROCESSED" : "disabled",
+    "TOKEN_APPLET_UPGRADE" : "disabled",
+    "TOKEN_AUTH" : "disabled",
+    "TOKEN_CERT_ENROLLMENT" : "disabled",
+    "TOKEN_CERT_RENEWAL" : "disabled",
+    "TOKEN_CERT_RETRIEVAL" : "disabled",
+    "TOKEN_CERT_STATUS_CHANGE_REQUEST" : "disabled",
+    "TOKEN_FORMAT" : "disabled",
+    "TOKEN_KEY_CHANGEOVER" : "disabled",
+    "TOKEN_KEY_CHANGEOVER_REQUIRED" : "disabled",
+    "TOKEN_KEY_RECOVERY" : "disabled",
+    "TOKEN_KEY_SANITY_CHECK" : "disabled",
+    "TOKEN_OP_REQUEST" : "disabled",
+    "TOKEN_PIN_RESET" : "disabled",
+    "TOKEN_STATE_CHANGE" : "disabled"
+  }
+}
+----
+====
+
+| `/<app>/v2/audit`
+| `POST`
+| action (enable/disable)
+| 200
+| ca, kra, ocsp, tks, tps
+|
+.Show
+[%collapsible]
+====
+----
+$ curl --cacert ./ca_signing.crt -b session_cookie -X POST "https://$HOSTNAME:8443/ca/v2/audit?action=enable"
+{
+  "bufferSize" : 512,
+  "Status" : "Enabled",
+  "Signed" : false,
+  "Interval" : 100,
+  "Events" : {
+    "ACCESS_SESSION_ESTABLISH" : "enabled",
+    "ACCESS_SESSION_TERMINATED" : "disabled",
+    "ASYMKEY_GENERATION_REQUEST" : "disabled",
+    "ASYMKEY_GENERATION_REQUEST_PROCESSED" : "disabled",
+    "AUDIT_LOG_DELETE" : "disabled",
+    "AUDIT_LOG_SHUTDOWN" : "disabled",
+    "AUDIT_LOG_STARTUP" : "disabled",
+    "AUTH" : "disabled",
+    "AUTHORITY_CONFIG" : "disabled",
+    "AUTHZ" : "disabled",
+    "CERT_PROFILE_APPROVAL" : "disabled",
+    "CERT_REQUEST_PROCESSED" : "disabled",
+    "CERT_SIGNING_INFO" : "disabled",
+    "CERT_STATUS_CHANGE_REQUEST" : "disabled",
+    "CERT_STATUS_CHANGE_REQUEST_PROCESSED" : "disabled",
+    "CIMC_CERT_VERIFICATION" : "disabled",
+    "CLIENT_ACCESS_SESSION_ESTABLISH" : "disabled",
+    "CLIENT_ACCESS_SESSION_TERMINATED" : "disabled",
+    "CMC_ID_POP_LINK_WITNESS" : "disabled",
+    "CMC_PROOF_OF_IDENTIFICATION" : "disabled",
+    "CMC_REQUEST_RECEIVED" : "disabled",
+    "CMC_RESPONSE_SENT" : "disabled",
+    "CMC_SIGNED_REQUEST_SIG_VERIFY" : "disabled",
+    "CMC_USER_SIGNED_REQUEST_SIG_VERIFY" : "disabled",
+    "COMPUTE_RANDOM_DATA_REQUEST" : "disabled",
+    "COMPUTE_RANDOM_DATA_REQUEST_PROCESSED" : "disabled",
+    "COMPUTE_SESSION_KEY_REQUEST" : "disabled",
+    "COMPUTE_SESSION_KEY_REQUEST_PROCESSED" : "disabled",
+    "CONFIG_ACL" : "disabled",
+    "CONFIG_AUTH" : "disabled",
+    "CONFIG_CERT_POLICY" : "disabled",
+    "CONFIG_CERT_PROFILE" : "disabled",
+    "CONFIG_CRL_PROFILE" : "disabled",
+    "CONFIG_DRM" : "disabled",
+    "CONFIG_ENCRYPTION" : "disabled",
+    "CONFIG_OCSP_PROFILE" : "disabled",
+    "CONFIG_ROLE" : "disabled",
+    "CONFIG_SERIAL_NUMBER" : "disabled",
+    "CONFIG_SIGNED_AUDIT" : "disabled",
+    "CONFIG_TOKEN_AUTHENTICATOR" : "disabled",
+    "CONFIG_TOKEN_CONNECTOR" : "disabled",
+    "CONFIG_TOKEN_GENERAL" : "disabled",
+    "CONFIG_TOKEN_MAPPING_RESOLVER" : "disabled",
+    "CONFIG_TOKEN_PROFILE" : "disabled",
+    "CONFIG_TOKEN_RECORD" : "disabled",
+    "CONFIG_TRUSTED_PUBLIC_KEY" : "disabled",
+    "CRL_RETRIEVAL" : "disabled",
+    "CRL_SIGNING_INFO" : "disabled",
+    "CRL_VALIDATION" : "disabled",
+    "DELTA_CRL_GENERATION" : "disabled",
+    "DELTA_CRL_PUBLISHING" : "disabled",
+    "DIVERSIFY_KEY_REQUEST" : "disabled",
+    "DIVERSIFY_KEY_REQUEST_PROCESSED" : "disabled",
+    "ENCRYPT_DATA_REQUEST" : "disabled",
+    "ENCRYPT_DATA_REQUEST_PROCESSED" : "disabled",
+    "FULL_CRL_GENERATION" : "disabled",
+    "FULL_CRL_PUBLISHING" : "disabled",
+    "INTER_BOUNDARY" : "disabled",
+    "KEY_GEN_ASYMMETRIC" : "disabled",
+    "KEY_RECOVERY_AGENT_LOGIN" : "disabled",
+    "KEY_RECOVERY_REQUEST" : "disabled",
+    "KEY_STATUS_CHANGE" : "disabled",
+    "LOG_PATH_CHANGE" : "disabled",
+    "NON_PROFILE_CERT_REQUEST" : "disabled",
+    "OCSP_ADD_CA_REQUEST" : "disabled",
+    "OCSP_ADD_CA_REQUEST_PROCESSED" : "disabled",
+    "OCSP_GENERATION" : "disabled",
+    "OCSP_REMOVE_CA_REQUEST" : "disabled",
+    "OCSP_REMOVE_CA_REQUEST_PROCESSED" : "disabled",
+    "OCSP_SIGNING_INFO" : "disabled",
+    "PROFILE_CERT_REQUEST" : "disabled",
+    "PROOF_OF_POSSESSION" : "disabled",
+    "RANDOM_GENERATION" : "disabled",
+    "ROLE_ASSUME" : "disabled",
+    "SCHEDULE_CRL_GENERATION" : "disabled",
+    "SECURITY_DATA_ARCHIVAL_REQUEST" : "disabled",
+    "SECURITY_DATA_ARCHIVAL_REQUEST_PROCESSED" : "disabled",
+    "SECURITY_DATA_EXPORT_KEY" : "disabled",
+    "SECURITY_DATA_INFO" : "disabled",
+    "SECURITY_DATA_RECOVERY_REQUEST" : "disabled",
+    "SECURITY_DATA_RECOVERY_REQUEST_PROCESSED" : "disabled",
+    "SECURITY_DATA_RECOVERY_REQUEST_STATE_CHANGE" : "disabled",
+    "SECURITY_DOMAIN_UPDATE" : "disabled",
+    "SELFTESTS_EXECUTION" : "disabled",
+    "SERVER_SIDE_KEYGEN_ENROLL_KEYGEN_REQUEST" : "disabled",
+    "SERVER_SIDE_KEYGEN_ENROLL_KEYGEN_REQUEST_PROCESSED" : "disabled",
+    "SERVER_SIDE_KEYGEN_ENROLL_KEY_RETRIEVAL_REQUEST" : "disabled",
+    "SERVER_SIDE_KEYGEN_ENROLL_KEY_RETRIEVAL_REQUEST_PROCESSED" : "disabled",
+    "SERVER_SIDE_KEYGEN_REQUEST" : "disabled",
+    "SERVER_SIDE_KEYGEN_REQUEST_PROCESSED" : "disabled",
+    "SYMKEY_GENERATION_REQUEST" : "disabled",
+    "SYMKEY_GENERATION_REQUEST_PROCESSED" : "disabled",
+    "TOKEN_APPLET_UPGRADE" : "disabled",
+    "TOKEN_AUTH" : "disabled",
+    "TOKEN_CERT_ENROLLMENT" : "disabled",
+    "TOKEN_CERT_RENEWAL" : "disabled",
+    "TOKEN_CERT_RETRIEVAL" : "disabled",
+    "TOKEN_CERT_STATUS_CHANGE_REQUEST" : "disabled",
+    "TOKEN_FORMAT" : "disabled",
+    "TOKEN_KEY_CHANGEOVER" : "disabled",
+    "TOKEN_KEY_CHANGEOVER_REQUIRED" : "disabled",
+    "TOKEN_KEY_RECOVERY" : "disabled",
+    "TOKEN_KEY_SANITY_CHECK" : "disabled",
+    "TOKEN_OP_REQUEST" : "disabled",
+    "TOKEN_PIN_RESET" : "disabled",
+    "TOKEN_STATE_CHANGE" : "disabled"
+  }
+}
+----
+====
+
+| `/<app>/v2/audit/files`
+| `GET`
+| None
+| 200
+| ca, kra, ocsp, tks, tps
+|
+.Show
+[%collapsible]
+====
+----
+$ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/audit/files
+----
+====
+
 |===
