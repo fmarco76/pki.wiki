@@ -1,0 +1,125 @@
+= Overview =
+
+This page describes the REST API v2 endpoints.
+
+WARNING: This feature is still under development. The API might still change. Do not use it in production.
+
+= General Services =
+[cols="4,1,2,1,4a"]
+|===
+| Path | Method | Parameters | Return code | Example
+
+| `/pki/v2/info`
+| `GET`
+| None
+| 200
+|
+.Show
+[%collapsible]
+====
+----
+$ curl --cacert ./ca_signing.crt  https://$HOSTNAME:8443/pki/v2/info
+{
+  "Name" : "Dogtag Certificate System",
+  "Version" : "11.6.0",
+  "Attributes" : {
+    "Attribute" : [ ]
+  }
+}
+----
+====
+
+
+| `/pki/v2/apps`
+| `GET`
+| None
+| 200
+|
+.Show
+[%collapsible]
+====
+----
+curl --cacert ./ca_signing.crt   https://$HOSTNAME:8443/pki/v2/apps
+[{"id":"ca","name":"Certificate Authority","path":"/ca"}]
+----
+====
+
+|===
+
+= Certificate Services =
+
+|===
+| Path | Method | Service
+
+| `/ca/v2/certs`
+| `GET`
+| link:CA-List-Certificates-REST-API[List Certificates]
+
+| `/ca/v2/certs/search`
+| `POST`
+| link:CA-Search-Certificates-REST-API[Search Certificates]
+
+| `/ca/v2/certs/{id}`
+| `GET`
+| link:CA-Get-Certificate-REST-API[Get Certificate]
+
+|===
+
+= Certificate Request Services =
+
+|===
+| Path | Method | Service
+
+| `/ca/v2/certrequests/profiles`
+| `GET`
+| List Certificate Request Templates
+
+| `/ca/v2/certrequests/profiles/{id}`
+| `GET`
+| Get Certificate Request Template
+
+| `/ca/v2/certrequests`
+| `POST`
+| Submit Certificate Request
+
+| `/ca/v2/certrequests/{id}`
+| `GET`
+| Get Certificate Request
+
+| `/ca/v2/agent/certrequests`
+| `GET`
+| List Certificate Requests
+
+| `/ca/v2/agent/certrequests/{id}`
+| `GET`
+| Review Certificate Request
+
+| `/ca/v2/agent/certrequests/{id}/approve`
+| `POST`
+| Approve Certificate Request
+
+| `/ca/v2/agent/certrequests/{id}/reject`
+| `POST`
+| Reject Certificate Request
+
+| `/ca/v2/agent/certrequests/{id}/cancel`
+| `POST`
+| Cancel Certificate Request
+
+| `/ca/v2/agent/certrequests/{id}/update`
+| `POST`
+| Update Certificate Request
+
+| `/ca/v2/agent/certrequests/{id}/validate`
+| `POST`
+| Validate Certificate Request
+
+| `/ca/v2/agent/certrequests/{id}/assign`
+| `POST`
+| Assign Certificate Request
+
+| `/ca/v2/agent/certrequests/{id}/unassign`
+| `POST`
+| Unassign Certificate Request
+
+|===
