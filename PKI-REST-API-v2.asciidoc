@@ -4,7 +4,7 @@ This page describes the REST API v2 endpoints.
 
 WARNING: This feature is still under development. The API might still change. Do not use it in production.
 
-= General Services =
+= General endpoints =
 [cols="4,1,2,1,4a"]
 |===
 | Path | Method | Parameters | Return code | Example
@@ -43,83 +43,51 @@ curl --cacert ./ca_signing.crt   https://$HOSTNAME:8443/pki/v2/apps
 [{"id":"ca","name":"Certificate Authority","path":"/ca"}]
 ----
 ====
-
 |===
 
-= Certificate Services =
 
+= Shared endpoints =
+
+These endpoints are available in multiple subsystem application 
+
+[cols="4,1,2,1,2,4a", width=100%]
 |===
-| Path | Method | Service
+| Path | Method | Parameters | Return code | App | Example
 
-| `/ca/v2/certs`
+| `/<app>/v2/account/login`
 | `GET`
-| link:CA-List-Certificates-REST-API[List Certificates]
+| None
+| 200 (session cookie)
+| ca, kra, ocsp, tks, tps
+|
+.Show
+[%collapsible]
+====
+----
+$ curl --cacert ./ca_signing.crt --cert ca_admin_cert.p12:Secret.123 --cert-type P12 -c session_cookie  https://$HOSTNAME:8443/ca/v2/account/login
+{
+  "id" : "caadmin",
+  "FullName" : "caadmin",
+  "Email" : "caadmin@example.com",
+  "Roles" : [ "Administrators", "Certificate Manager Agents", "Enterprise CA Administrators", "Enterprise KRA Administrators", "Enterprise OCSP Administrators", "Enterprise RA Administrators", "Enterprise TKS Administrators", "Enterprise TPS Administrators", "Security Domain Administrators" ],
+  "Attributes" : {
+    "Attribute" : [ ]
+  }
+}
+----
+====
 
-| `/ca/v2/certs/search`
-| `POST`
-| link:CA-Search-Certificates-REST-API[Search Certificates]
-
-| `/ca/v2/certs/{id}`
+| `/<app>/v2/account/logout`
 | `GET`
-| link:CA-Get-Certificate-REST-API[Get Certificate]
-
-|===
-
-= Certificate Request Services =
-
-|===
-| Path | Method | Service
-
-| `/ca/v2/certrequests/profiles`
-| `GET`
-| List Certificate Request Templates
-
-| `/ca/v2/certrequests/profiles/{id}`
-| `GET`
-| Get Certificate Request Template
-
-| `/ca/v2/certrequests`
-| `POST`
-| Submit Certificate Request
-
-| `/ca/v2/certrequests/{id}`
-| `GET`
-| Get Certificate Request
-
-| `/ca/v2/agent/certrequests`
-| `GET`
-| List Certificate Requests
-
-| `/ca/v2/agent/certrequests/{id}`
-| `GET`
-| Review Certificate Request
-
-| `/ca/v2/agent/certrequests/{id}/approve`
-| `POST`
-| Approve Certificate Request
-
-| `/ca/v2/agent/certrequests/{id}/reject`
-| `POST`
-| Reject Certificate Request
-
-| `/ca/v2/agent/certrequests/{id}/cancel`
-| `POST`
-| Cancel Certificate Request
-
-| `/ca/v2/agent/certrequests/{id}/update`
-| `POST`
-| Update Certificate Request
-
-| `/ca/v2/agent/certrequests/{id}/validate`
-| `POST`
-| Validate Certificate Request
-
-| `/ca/v2/agent/certrequests/{id}/assign`
-| `POST`
-| Assign Certificate Request
-
-| `/ca/v2/agent/certrequests/{id}/unassign`
-| `POST`
-| Unassign Certificate Request
-
+| None
+| 204
+| ca, kra, ocsp, tks, tps
+|
+.Show
+[%collapsible]
+====
+----
+$ curl -v --cacert ./ca_signing.crt -b session_cookie  https://$HOSTNAME:8443/ca/v2/account/logout
+----
+====
 |===
