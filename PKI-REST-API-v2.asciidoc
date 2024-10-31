@@ -93,7 +93,7 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 
 | `/<app>/v2/admin/groups`
 | `GET`
-| start,size,filter
+| start, size, filter
 | 200
 | ca, kra, ocsp, tks, tps
 |
@@ -265,7 +265,7 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAME:8
 
 | `/<app>/v2/admin/users`
 | `GET`
-| start,size,filter
+| start, size, filter
 | 200
 | ca, kra, ocsp, tks, tps
 |
