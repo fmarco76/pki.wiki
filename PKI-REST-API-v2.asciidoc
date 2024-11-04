@@ -56,9 +56,9 @@ curl --cacert ./ca_signing.crt   https://$HOSTNAME:8443/pki/v2/apps
 
 These endpoints are available in multiple subsystem application.
 
-[cols="4m,1,2,1,2,4a"]
+[cols="4a,1a,2a,1a,2a,2a,4a"]
 |===
-| Path | Method | Parameters | Return code | App | Example
+| Path | Method | Parameters | Return code | App | Mime | Input
 
 | `/<app>/v2/account/login`
 | `GET`
@@ -66,7 +66,10 @@ These endpoints are available in multiple subsystem application.
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -89,7 +92,10 @@ $ curl --cacert ./ca_signing.crt --cert ca_admin_cert.p12:Secret.123 --cert-type
 | 204
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -103,7 +109,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -133,7 +142,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie "https://$HOSTNAME:8443/ca/v2
 | 201
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -152,7 +164,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json '{"GroupID": "NewGroup
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -171,7 +186,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -190,7 +208,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json '{"Description":"This 
 | 204
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -204,7 +225,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAME:8
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -225,7 +249,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | 201
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -243,7 +270,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json '{"id": "caadmin"}' ht
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -261,7 +291,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | 204
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -275,7 +308,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAME:8
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -297,7 +333,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie "https://$HOSTNAME:8443/ca/v2
 | 201
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -316,7 +355,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json '{"UserID": "newUser",
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -335,7 +377,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -355,7 +400,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json '{"FullName":"The New 
 | 204
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -369,7 +417,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAME:8
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -393,7 +444,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -417,7 +471,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | 201
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -439,7 +496,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json '{"Encoded":"-----BEGI
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -462,7 +522,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | 204
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -476,7 +539,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAME:8
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -497,7 +563,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | 201
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -515,7 +584,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --data 'Auditors' https://$HO
 | 204
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -529,7 +601,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAME:8
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -659,7 +734,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -787,7 +865,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json @audit.json -X PATCH h
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -915,7 +996,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -X POST "https://$HOSTNAME:84
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -936,7 +1020,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -965,7 +1052,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | 200
 | ca
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -980,7 +1070,10 @@ $ curl --cacert ./ca_signing.crt https://$HOSTNAME:8443/ca/v2/config/features
 | 200
 | ca
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -1000,7 +1093,10 @@ $ curl --cacert ./ca_signing.crt https://$HOSTNAME:8443/ca/v2/config/features/au
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -1051,7 +1147,10 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -1071,7 +1170,10 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -1085,7 +1187,10 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -1162,7 +1267,10 @@ $ curl -v --cacert ./ca_signing.crt https://$HOSTNAME:8443/ca/v2/securityDomain/
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -1177,7 +1285,10 @@ $ curl -v --cacert ./ca_signing.crt https://$HOSTNAME:8443/ca/v2/securityDomain/
 | 204
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -1191,7 +1302,10 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie --json '{"id":"CA pki2.exa
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -1217,7 +1331,10 @@ $ curl -v --cacert ./ca_signing.crt https://$HOSTNAME:8443/ca/v2/securityDomain/
 | 204
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -1231,7 +1348,10 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAM
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -1248,7 +1368,10 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie "https://$HOSTNAME:8443/ca
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -1272,7 +1395,10 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie "https://$HOSTNAME:8443/ca
 | 204
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -1286,7 +1412,10 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie "https://$HOSTNAME:8443/ca
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -1306,7 +1435,10 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -1332,7 +1464,10 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/
 | 200
 | ca, kra, ocsp, tks, tps
 |
-.Show
+|
+
+7+|    
+.Example
 [%collapsible]
 ====
 ----
@@ -1350,16 +1485,19 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/
 
 = CA endpoints =
 
-[cols="6m,1,2,1,4a"]
+[cols="6a,1a,2a,1a,2a,4a"]
 |===
-| Path | Method | Parameters | Return code | Example
+| Path | Method | Parameters | Return code | Mime | Input
 
 | `/ca/v2/admin/kraconnector`
 | `GET`
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -1382,7 +1520,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | None
 | 204
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -1395,7 +1536,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json '{"host":"pki.example.
 | host, port
 | 204
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -1408,7 +1552,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -X POST  "https://$HOSTNAME:8
 | host, port
 | 204
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -1421,7 +1568,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -X POST  "https://$HOSTNAME:8
 | pageSize, start, maxTime
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -1456,7 +1606,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie "https://$HOSTNAME:8443/ca/v2
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -1839,7 +1992,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | None
 | 204
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -1852,7 +2008,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json '{"nonce":"69800658746
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -1876,7 +2035,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -1898,7 +2060,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json '{"Reason":"Certificat
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -1921,7 +2086,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json '{"Reason":"Certificat
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -1942,7 +2110,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | id, parentID, dn, issuerDN
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -1956,7 +2127,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie "https://$HOSTNAME:8443/ca/v2
 | None
 | 201
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -1979,7 +2153,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json '{"parentID":"9f75deb6
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -2002,7 +2179,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -2025,7 +2205,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -json '{"parentID":"9f75deb6-
 | None
 | 204
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -2038,7 +2221,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAME:8
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -2051,7 +2237,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -H 'Accpet;' -H 'Accept: papp
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -2064,7 +2253,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -H 'Accpet;' -H 'Accept: papp
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -2087,7 +2279,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -2110,7 +2305,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | None
 | 204
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -2123,7 +2321,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -2145,7 +2346,10 @@ $ curl --cacert ./ca_signing.crt https://$HOSTNAME:8443/ca/v2/config/cert/signin
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -2170,7 +2374,10 @@ $ curl --cacert ./ca_signing.crt --json '{"ProfileID":"caUserCert","Renewal":fal
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -2192,7 +2399,10 @@ $ curl --cacert ./ca_signing.crt https://$HOSTNAME:8443/ca/v2/certrequests/0xd3e
 | size, start
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -2223,7 +2433,10 @@ $ curl --cacert ./ca_signing.crt "https://$HOSTNAME:8443/ca/v2/certrequests/prof
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -2363,7 +2576,10 @@ $ curl --cacert ./ca_signing.crt https://$HOSTNAME:8443/ca/v2/certrequests/profi
 | size, start, maxTime
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -2405,7 +2621,10 @@ $ curl --cacert ./ca_signing.crt "https://$HOSTNAME:8443/ca/v2/certs?size=2&star
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -2428,7 +2647,10 @@ $ curl --cacert ./ca_signing.crt https://$HOSTNAME:8443/ca/v2/certs/0x6d5c045d34
 | size, start
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -2457,7 +2679,10 @@ $ curl --cacert ./ca_signing.crt --json '{"commonName": "PKI Administrator", "su
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -2479,7 +2704,10 @@ $ curl --cacert ./ca_signing.crt https://$HOSTNAME:8443/ca/v2/config/cert/transp
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -2497,11 +2725,14 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | None
 | 200
 |
+|
+
 
 | `/ca/v2/installer/createCerttID`
 | `POST`
 | None
 | 200
+|
 |
 
 
@@ -2510,7 +2741,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | size, start, visible, enable, enableBy
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -2543,7 +2777,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie "https://$HOSTNAME:8443/ca/v2
 | None
 | 201
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -3272,7 +3509,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json '{"id":"test","classId
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -4002,7 +4242,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | action (enable/disable)
 | 204
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -4015,7 +4258,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -X POST "https://$HOSTNAME:84
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -4744,7 +4990,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json '{"id":"test","classId
 | action (enable/disable)
 | 204
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -4757,7 +5006,10 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAME:8
 | None
 | 201
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -4978,7 +5230,10 @@ visible=false
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
@@ -5094,7 +5349,10 @@ visible=false
 | None
 | 200
 |
-.Show
+|
+
+6+|
+.Example
 [%collapsible]
 ====
 ----
