@@ -65,7 +65,7 @@ These endpoints are available in multiple subsystem application.
 | None
 | 200
 | ca, kra, ocsp, tks, tps
-|
+| `application/json`
 |
 
 7+|    
@@ -73,7 +73,8 @@ These endpoints are available in multiple subsystem application.
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt --cert ca_admin_cert.p12:Secret.123 --cert-type P12 -c session_cookie  https://$HOSTNAME:8443/ca/v2/account/login
+$ curl --cacert ./ca_signing.crt --cert ca_admin_cert.p12:Secret.123 \
+    --cert-type P12 -c session_cookie  https://$HOSTNAME:8443/ca/v2/account/login
 {
   "id" : "caadmin",
   "FullName" : "caadmin",
@@ -91,7 +92,7 @@ $ curl --cacert ./ca_signing.crt --cert ca_admin_cert.p12:Secret.123 --cert-type
 | None
 | 204
 | ca, kra, ocsp, tks, tps
-|
+| _No output expected_
 |
 
 7+|    
@@ -108,7 +109,7 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | start, size, filter
 | 200
 | ca, kra, ocsp, tks, tps
-|
+| `application/json`
 |
 
 7+|    
@@ -141,8 +142,8 @@ $ curl --cacert ./ca_signing.crt -b session_cookie "https://$HOSTNAME:8443/ca/v2
 | None
 | 201
 | ca, kra, ocsp, tks, tps
-|
-|
+| `application/json`
+| A json of a single group, as provided from GET operation, with `id`, `GroupID` and `Description`
 
 7+|    
 .Example
