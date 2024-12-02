@@ -463,7 +463,7 @@ $ curl --cacert ./ca_signing.crt -b session_cookie \
 | 201
 | ca, kra, ocsp, tks, tps
 | `application/json`
-| Json with certificate in pem format inside `Encoded`field
+| Json with certificate in pem format inside `Encoded` field
 
 7+|    
 .Example
