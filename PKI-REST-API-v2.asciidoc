@@ -117,7 +117,8 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie "https://$HOSTNAME:8443/ca/v2/admin/groups?size=3&filter=Admin"
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    "https://$HOSTNAME:8443/ca/v2/admin/groups?size=3&filter=Admin"
 {
   "total" : 8,
   "entries" : [ {
@@ -143,14 +144,16 @@ $ curl --cacert ./ca_signing.crt -b session_cookie "https://$HOSTNAME:8443/ca/v2
 | 201
 | ca, kra, ocsp, tks, tps
 | `application/json`
-| A json of a single group, as provided from GET operation, with `id`, `GroupID` and `Description`
+| A json of a single group with `GroupID` and `Description`
 
 7+|    
 .Example
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie --json '{"GroupID": "NewGroup", "Description":"This is a new group"}' https://$HOSTNAME:8443/ca/v2/admin/groups
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    --json '{"GroupID": "NewGroup", "Description":"This is a new group"}' \
+    https://$HOSTNAME:8443/ca/v2/admin/groups
 {
   "id" : "NewGroup",
   "GroupID" : "NewGroup",
@@ -164,7 +167,7 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json '{"GroupID": "NewGroup
 | None
 | 200
 | ca, kra, ocsp, tks, tps
-|
+| `application/json`
 |
 
 7+|    
@@ -186,15 +189,17 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | None
 | 200
 | ca, kra, ocsp, tks, tps
-|
-|
+| `application/json`
+| A group json with only the information to update 
 
 7+|    
 .Example
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie --json '{"Description":"This is the new group"}' https://$HOSTNAME:8443/ca/v2/admin/groups/newGroup
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    --json '{"Description":"This is the new group"}' \
+    -X PATCH https://$HOSTNAME:8443/ca/v2/admin/groups/newGroup
 {
   "id" : "NewGroup",
   "GroupID" : "NewGroup",
@@ -216,7 +221,8 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json '{"Description":"This 
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAME:8443/ca/v2/admin/groups/newGroup
+$ curl --cacert ./ca_signing.crt -b session_cookie 
+    -X DELETE https://$HOSTNAME:8443/ca/v2/admin/groups/newGroup
 ----
 ====
 
@@ -225,7 +231,7 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAME:8
 | start, size, filter
 | 200
 | ca, kra, ocsp, tks, tps
-|
+| `application/json`
 |
 
 7+|    
@@ -233,7 +239,8 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAME:8
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/admin/groups/Administrators/members
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    https://$HOSTNAME:8443/ca/v2/admin/groups/Administrators/members
 {
   "total" : 1,
   "entries" : [ {
@@ -249,15 +256,17 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | None
 | 201
 | ca, kra, ocsp, tks, tps
-|
-|
+| `application/json`
+| A json with `id` of the new member
 
 7+|    
 .Example
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie --json '{"id": "caadmin"}' https://$HOSTNAME:8443/ca/v2/admin/groups/NewGroup/members
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    --json '{"id": "caadmin"}' \
+    https://$HOSTNAME:8443/ca/v2/admin/groups/NewGroup/members
 {
   "id" : "caadmin",
   "groupID" : "NewGroup"
@@ -270,7 +279,7 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json '{"id": "caadmin"}' ht
 | None
 | 200
 | ca, kra, ocsp, tks, tps
-|
+| `application/json`
 |
 
 7+|    
@@ -278,7 +287,8 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json '{"id": "caadmin"}' ht
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/admin/groups/NewGroup/members/caadmin
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    https://$HOSTNAME:8443/ca/v2/admin/groups/NewGroup/members/caadmin
 {
   "id" : "caadmin",
   "groupID" : "NewGroup"
@@ -299,7 +309,8 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAME:8443/ca/v2/admin/groups/NewGroup/members/caadmin
+$ curl --cacert ./ca_signing.crt -b session_cookie 
+    -X DELETE https://$HOSTNAME:8443/ca/v2/admin/groups/NewGroup/members/caadmin
 ----
 ====
 
@@ -308,7 +319,7 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAME:8
 | start, size, filter
 | 200
 | ca, kra, ocsp, tks, tps
-|
+| `application/json`
 |
 
 7+|    
@@ -333,15 +344,17 @@ $ curl --cacert ./ca_signing.crt -b session_cookie "https://$HOSTNAME:8443/ca/v2
 | None
 | 201
 | ca, kra, ocsp, tks, tps
-|
-|
+| `application/json`
+| A json for the user with *`UserID`*, *`FullName`*, `Email`, `password`, `phone`, `type` and `state`
 
 7+|    
 .Example
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie --json '{"UserID": "newUser", "FullName":"New User"}' https://$HOSTNAME:8443/ca/v2/admin/users
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+  --json '{"UserID": "newUser", "FullName":"New User"}' \
+  https://$HOSTNAME:8443/ca/v2/admin/users
 {
   "id" : "newUser",
   "UserID" : "newUser",
@@ -355,7 +368,7 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json '{"UserID": "newUser",
 | None
 | 200
 | ca, kra, ocsp, tks, tps
-|
+| `application/json`
 |
 
 7+|    
@@ -363,7 +376,8 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json '{"UserID": "newUser",
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/admin/users/newUser
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+  https://$HOSTNAME:8443/ca/v2/admin/users/newUser
 {
   "id" : "newUser",
   "UserID" : "newUser",
@@ -377,15 +391,17 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | None
 | 200
 | ca, kra, ocsp, tks, tps
-|
-|
+| `application/json`
+| A json with user information to update
 
 7+|    
 .Example
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie --json '{"FullName":"The New User"}' -X PATCH https://$HOSTNAME:8443/ca/v2/admin/users/newUser
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    --json '{"FullName":"The New User"}' \
+    -X PATCH https://$HOSTNAME:8443/ca/v2/admin/users/newUser
 {
   "id" : "newUser",
   "UserID" : "newUser",
@@ -408,7 +424,8 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json '{"FullName":"The New 
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAME:8443/ca/v2/admin/users/newUser
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    -X DELETE https://$HOSTNAME:8443/ca/v2/admin/users/newUser
 ----
 ====
 
@@ -417,34 +434,7 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAME:8
 | size, start
 | 200
 | ca, kra, ocsp, tks, tps
-|
-|
-
-7+|    
-.Example
-[%collapsible]
-====
-----
-$ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/admin/users/newUser/certs
-{
-  "total" : 1,
-  "entries" : [ {
-    "Version" : 2,
-    "SerialNumber" : "0xa53c5f8e01bab930295a1c56134e2173",
-    "IssuerDN" : "CN=CA Signing Certificate,OU=pki-tomcat,O=EXAMPLE",
-    "SubjectDN" : "UID=newUser",
-    "id" : "2;219636095195869852359558645775241978227;CN=CA Signing Certificate,OU=pki-tomcat,O=EXAMPLE;UID=newUser"
-  } ]
-}
-----
-====
-
-| `/<app>/v2/admin/users/{id}/certs`
-| `GET`
-| size, start
-| 200
-| ca, kra, ocsp, tks, tps
-|
+| `application/json`
 |
 
 7+|    
@@ -452,7 +442,8 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/admin/users/newUser/certs
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    https://$HOSTNAME:8443/ca/v2/admin/users/newUser/certs
 {
   "total" : 1,
   "entries" : [ {
@@ -471,15 +462,17 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | None
 | 201
 | ca, kra, ocsp, tks, tps
-|
-|
+| `application/json`
+| Json with certificate in pem format inside `Encoded`field
 
 7+|    
 .Example
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie --json '{"Encoded":"-----BEGIN CERTIFICATE-----\nMIIEATCCAmmgAwIBAgIRAKU8X44BurkwKVocVhNOIXMwDQYJKoZIhvcNAQELBQAwSDEQMA4GA1UE\r\nCgwHRVhBTVBMRTETMBEGA1UECwwKcGtpLXRvbWNhdDEfMB0GA1UEAwwWQ0EgU2lnbmluZyBDZXJ0\r\naWZpY2F0ZTAeFw0yNDEwMzAwOTQwNDBaFw0yNTA0MjgwOTQwNDBaMBkxFzAVBgoJkiaJk/IsZAEB\r\nDAduZXdVc2VyMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvnk0Am3aRZevdPqLtDh4\r\nGkukZ89SrCBYqz/yWyIDdEnTHtJUdyJwbwgLkKz9GsE3ZwA1qLgQ8C8eOmUS8DNGm7+YTjwPeC+H\r\nnXxahsivqDeuyrc6nzbayCj4BWk+XMyqi8zPi84EXQ5eC3+qCx5ZEgyW8anjtjSX/09yLFxWRCoh\r\nHq7KR3Cp6LJlO+71bH/FBFfo4v+mA5WwjqdZ+GM9a7NlqyvrmGcUB+2q7LmuCjKCqGYRciIXsy6p\r\nYLhUnxfbtwxLZxmGzejawrciqtj40U3NmdkkDJ+niyD7C75w5TfhmZwmDSpHs76AmgPELBpSkiyE\r\nwdyyaiL53OjMQ5uD/wIDAQABo4GUMIGRMB8GA1UdIwQYMBaAFKd99i1O4mgUWWajjK3k83bEAOEl\r\nMD8GCCsGAQUFBwEBBDMwMTAvBggrBgEFBQcwAYYjaHR0cDovL3BraS5leGFtcGxlLmNvbTo4MDgw\r\nL2NhL29jc3AwDgYDVR0PAQH/BAQDAgXgMB0GA1UdJQQWMBQGCCsGAQUFBwMCBggrBgEFBQcDBDAN\r\nBgkqhkiG9w0BAQsFAAOCAYEAAQHZeYhrTYFofmGlOorwszMdmnSITwDjQjfu8K1Sh5geJOjrYos7\r\nPIa3uCYTneN/e/f/s9fTZoPrEycQL3rHjgjuQrAakQ48w8K0LKmVUmaVcwS+DCtcgHrBM965YVuP\r\nGw0vxGL+AhJDfH49rbX/2LAqcUMkA/Vc2oDQzb9Es6h20fEpaBVv5ehAbWWU6EOkBLN1/12VKY2e\r\nQFSTbdmPLnGHzcaX7Nmgl+u8jVzuysdTYpgHCQ7tonfE7NNQTHQt8p63fBDaDMUwBlfIDh3Omkef\r\nAofXpvF7Y1X7sy7wfeSqSXYPDcY4A3d+r7Y3qfyuqYc9/Xz+XzhTvEQfjd/gFiZjB23u2et1AhGD\r\n6dmQIhUWOW+OyDx3EdB+OAPFpgTK+VdaUr76zzEFXaZCGnkUhskQujg9495WCs+eQLWznTy3Zuz+\r\nssx5jgbLN46RjBcKlVyGSEtuC6uRwuwGbtQcp7kBGNeHsHBZeQ5fzUdls4B+RZHZWP3OSqpdEJKq\r\n8/gh\r\n-----END CERTIFICATE-----\n"}' https://$HOSTNAME:8443/ca/v2/admin/users/newUser/certs
+$ curl --cacert ./ca_signing.crt -b session_cookie 
+    --json '{"Encoded":"-----BEGIN CERTIFICATE-----\nMIIEATCCAmmgAwIBAgIRAKU8X44BurkwKVocVhNOIXMwDQYJKoZIhvcNAQELBQAwSDEQMA4GA1UE\r\nCgwHRVhBTVBMRTETMBEGA1UECwwKcGtpLXRvbWNhdDEfMB0GA1UEAwwWQ0EgU2lnbmluZyBDZXJ0\r\naWZpY2F0ZTAeFw0yNDEwMzAwOTQwNDBaFw0yNTA0MjgwOTQwNDBaMBkxFzAVBgoJkiaJk/IsZAEB\r\nDAduZXdVc2VyMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvnk0Am3aRZevdPqLtDh4\r\nGkukZ89SrCBYqz/yWyIDdEnTHtJUdyJwbwgLkKz9GsE3ZwA1qLgQ8C8eOmUS8DNGm7+YTjwPeC+H\r\nnXxahsivqDeuyrc6nzbayCj4BWk+XMyqi8zPi84EXQ5eC3+qCx5ZEgyW8anjtjSX/09yLFxWRCoh\r\nHq7KR3Cp6LJlO+71bH/FBFfo4v+mA5WwjqdZ+GM9a7NlqyvrmGcUB+2q7LmuCjKCqGYRciIXsy6p\r\nYLhUnxfbtwxLZxmGzejawrciqtj40U3NmdkkDJ+niyD7C75w5TfhmZwmDSpHs76AmgPELBpSkiyE\r\nwdyyaiL53OjMQ5uD/wIDAQABo4GUMIGRMB8GA1UdIwQYMBaAFKd99i1O4mgUWWajjK3k83bEAOEl\r\nMD8GCCsGAQUFBwEBBDMwMTAvBggrBgEFBQcwAYYjaHR0cDovL3BraS5leGFtcGxlLmNvbTo4MDgw\r\nL2NhL29jc3AwDgYDVR0PAQH/BAQDAgXgMB0GA1UdJQQWMBQGCCsGAQUFBwMCBggrBgEFBQcDBDAN\r\nBgkqhkiG9w0BAQsFAAOCAYEAAQHZeYhrTYFofmGlOorwszMdmnSITwDjQjfu8K1Sh5geJOjrYos7\r\nPIa3uCYTneN/e/f/s9fTZoPrEycQL3rHjgjuQrAakQ48w8K0LKmVUmaVcwS+DCtcgHrBM965YVuP\r\nGw0vxGL+AhJDfH49rbX/2LAqcUMkA/Vc2oDQzb9Es6h20fEpaBVv5ehAbWWU6EOkBLN1/12VKY2e\r\nQFSTbdmPLnGHzcaX7Nmgl+u8jVzuysdTYpgHCQ7tonfE7NNQTHQt8p63fBDaDMUwBlfIDh3Omkef\r\nAofXpvF7Y1X7sy7wfeSqSXYPDcY4A3d+r7Y3qfyuqYc9/Xz+XzhTvEQfjd/gFiZjB23u2et1AhGD\r\n6dmQIhUWOW+OyDx3EdB+OAPFpgTK+VdaUr76zzEFXaZCGnkUhskQujg9495WCs+eQLWznTy3Zuz+\r\nssx5jgbLN46RjBcKlVyGSEtuC6uRwuwGbtQcp7kBGNeHsHBZeQ5fzUdls4B+RZHZWP3OSqpdEJKq\r\n8/gh\r\n-----END CERTIFICATE-----\n"}' \
+   https://$HOSTNAME:8443/ca/v2/admin/users/newUser/certs
 {
   "Version" : 2,
   "SerialNumber" : "0xa53c5f8e01bab930295a1c56134e2173",
@@ -496,7 +489,7 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json '{"Encoded":"-----BEGI
 | None
 | 200
 | ca, kra, ocsp, tks, tps
-|
+| `application/json`
 |
 
 7+|    
@@ -504,7 +497,8 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json '{"Encoded":"-----BEGI
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/admin/users/newUser/certs/2%3B219636095195869852359558645775241978227%3BCN%3DCA%20Signing%20Certificate%2COU%3Dpki-tomcat%2CO%3DEXAMPLE%3BUID%3DnewUser
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    https://$HOSTNAME:8443/ca/v2/admin/users/newUser/certs/2%3B219636095195869852359558645775241978227%3BCN%3DCA%20Signing%20Certificate%2COU%3Dpki-tomcat%2CO%3DEXAMPLE%3BUID%3DnewUser
 {
   "Version" : 2,
   "SerialNumber" : "0xa53c5f8e01bab930295a1c56134e2173",
@@ -530,16 +524,17 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAME:8443/ca/v2/admin/users/newUser/certs/2%3B219636095195869852359558645775241978227%3BCN%3DCA%20Signing%20Certificate%2COU%3Dpki-tomcat%2CO%3DEXAMPLE%3BUID%3DnewUser
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    -X DELETE https://$HOSTNAME:8443/ca/v2/admin/users/newUser/certs/2%3B219636095195869852359558645775241978227%3BCN%3DCA%20Signing%20Certificate%2COU%3Dpki-tomcat%2CO%3DEXAMPLE%3BUID%3DnewUser
 ----
 ====
 
-| `/<app>/v2/admin/users/{id}//membership`
+| `/<app>/v2/admin/users/{id}/membership`
 | `GET`
 | size, start, filter
 | 200
 | ca, kra, ocsp, tks, tps
-|
+| `application/json`
 |
 
 7+|    
@@ -547,7 +542,8 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAME:8
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/admin/users/newUser/membership
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    https://$HOSTNAME:8443/ca/v2/admin/users/newUser/membership
 {
   "total" : 1,
   "entries" : [ {
@@ -558,20 +554,22 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 ----
 ====
 
-| `/<app>/v2/admin/users/{id}//membership`
+| `/<app>/v2/admin/users/{id}/membership`
 | `POST`
 | None
 | 201
 | ca, kra, ocsp, tks, tps
-|
-|
+| in `application/x-www-form-urlencoded`, out `application/json`
+| The group name to add the user
 
 7+|    
 .Example
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie --data 'Auditors' https://$HOSTNAME:8443/ca/v2/admin/users/newUser/membership
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    --data 'Auditors' \
+    https://$HOSTNAME:8443/ca/v2/admin/users/newUser/membership
 {
   "id" : "Auditors",
   "userID" : "newUser"
@@ -579,7 +577,7 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --data 'Auditors' https://$HO
 ----
 ====
 
-| `/<app>/v2/admin/users/{userId}//membership/{groupId}`
+| `/<app>/v2/admin/users/{userId}/membership/{groupId}`
 | `DELETE`
 | None
 | 204
@@ -592,7 +590,8 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --data 'Auditors' https://$HO
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAME:8443/ca/v2/admin/users/newUser/membership/Auditors
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    -X DELETE https://$HOSTNAME:8443/ca/v2/admin/users/newUser/membership/Auditors
 ----
 ====
 
@@ -601,7 +600,7 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAME:8
 | None
 | 200
 | ca, kra, ocsp, tks, tps
-|
+| `application/json`
 |
 
 7+|    
@@ -609,7 +608,8 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAME:8
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/audit
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    https://$HOSTNAME:8443/ca/v2/audit
 {
   "bufferSize" : 512,
   "Status" : "Enabled",
@@ -734,15 +734,17 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | None
 | 200
 | ca, kra, ocsp, tks, tps
-|
-|
+| `application/json`
+| A json with same format returned by `GET` operation. The list in `Events` has to match but avalues can be different
 
 7+|    
 .Example
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie --json @audit.json -X PATCH https://$HOSTNAME:8443/ca/v2/audit
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    --json @audit.json -X PATCH \
+    https://$HOSTNAME:8443/ca/v2/audit
 {
   "bufferSize" : 512,
   "Status" : "Enabled",
@@ -865,15 +867,16 @@ $ curl --cacert ./ca_signing.crt -b session_cookie --json @audit.json -X PATCH h
 | action (enable/disable)
 | 200
 | ca, kra, ocsp, tks, tps
-|
-|
+| `application/json`
+| _No input expected_
 
 7+|    
 .Example
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie -X POST "https://$HOSTNAME:8443/ca/v2/audit?action=enable"
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    -X POST "https://$HOSTNAME:8443/ca/v2/audit?action=enable"
 {
   "bufferSize" : 512,
   "Status" : "Enabled",
@@ -996,7 +999,7 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -X POST "https://$HOSTNAME:84
 | None
 | 200
 | ca, kra, ocsp, tks, tps
-|
+| `application/json`
 |
 
 7+|    
@@ -1004,7 +1007,8 @@ $ curl --cacert ./ca_signing.crt -b session_cookie -X POST "https://$HOSTNAME:84
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/audit/files
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    https://$HOSTNAME:8443/ca/v2/audit/files
 {
   "total" : 1,
   "entries" : [ {
@@ -1020,7 +1024,7 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 | None
 | 200
 | ca, kra, ocsp, tks, tps
-|
+| `application/octet-stream`
 |
 
 7+|    
@@ -1028,7 +1032,8 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/audit/files/ca_audit
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    https://$HOSTNAME:8443/ca/v2/audit/files/ca_audit
 0.main - [29/Oct/2024:11:09:28 UTC] [14] [6] [AuditEvent=CERT_SIGNING_INFO][SubjectID=$System$][Outcome=Success][SKI=A7:7D:F6:2D:4E:E2:68:14:59:66:A3:8C:AD:E4:F3:76:C4:00:E1:25] certificate signing info
 0.main - [29/Oct/2024:11:09:28 UTC] [14] [6] [AuditEvent=CRL_SIGNING_INFO][SubjectID=$System$][Outcome=Success][SKI=A7:7D:F6:2D:4E:E2:68:14:59:66:A3:8C:AD:E4:F3:76:C4:00:E1:25] CRL signing info
 0.main - [29/Oct/2024:11:09:28 UTC] [14] [6] [AuditEvent=OCSP_SIGNING_INFO][SubjectID=$System$][Outcome=Success][SKI=AB:AF:55:C8:C0:97:C8:B6:AA:47:0D:D0:66:C6:15:E1:B1:EF:EF:77] OCSP signing info
@@ -1060,7 +1065,8 @@ $ curl --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/
 [%collapsible]
 ====
 ----
-$ curl --cacert ./ca_signing.crt https://$HOSTNAME:8443/ca/v2/config/features
+$ curl --cacert ./ca_signing.crt \
+    https://$HOSTNAME:8443/ca/v2/config/features
 [{"id":"authority","description":"Lightweight CAs","version":"1.0","enabled":true}]
 ----
 ====
@@ -1070,7 +1076,7 @@ $ curl --cacert ./ca_signing.crt https://$HOSTNAME:8443/ca/v2/config/features
 | None
 | 200
 | ca
-|
+| `application/json`
 |
 
 7+|    
@@ -1093,7 +1099,7 @@ $ curl --cacert ./ca_signing.crt https://$HOSTNAME:8443/ca/v2/config/features/au
 | None
 | 200
 | ca, kra, ocsp, tks, tps
-|
+| `application/json`
 |
 
 7+|    
@@ -1101,7 +1107,8 @@ $ curl --cacert ./ca_signing.crt https://$HOSTNAME:8443/ca/v2/config/features/au
 [%collapsible]
 ====
 ----
-$ curl -v --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/jobs
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    https://$HOSTNAME:8443/ca/v2/jobs
 {
   "entries" : [ {
     "id" : "certRenewalNotifier",
@@ -1147,7 +1154,7 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/
 | None
 | 200
 | ca, kra, ocsp, tks, tps
-|
+| `application/json`
 |
 
 7+|    
@@ -1155,7 +1162,8 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/
 [%collapsible]
 ====
 ----
-$ curl -v --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/jobs/serialNumberUpdate
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    https://$HOSTNAME:8443/ca/v2/jobs/serialNumberUpdate
 {
   "id" : "serialNumberUpdate",
   "enabled" : false,
@@ -1170,15 +1178,16 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/
 | None
 | 200
 | ca, kra, ocsp, tks, tps
-|
-|
+| _No output_
+| _No input expected_
 
 7+|    
 .Example
 [%collapsible]
 ====
 ----
-$ curl -v --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/jobs/serialNumberUpdate/start
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    https://$HOSTNAME:8443/ca/v2/jobs/serialNumberUpdate/start
 ----
 ====
 
@@ -1187,7 +1196,7 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/
 | None
 | 200
 | ca, kra, ocsp, tks, tps
-|
+| `application/json`
 |
 
 7+|    
@@ -1195,7 +1204,8 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/
 [%collapsible]
 ====
 ----
-$ curl -v --cacert ./ca_signing.crt https://$HOSTNAME:8443/ca/v2/securityDomain/domainInfo
+$ curl --cacert ./ca_signing.crt \
+    https://$HOSTNAME:8443/ca/v2/securityDomain/domainInfo
 {
   "subsystemArray" : [ {
     "hosts" : {
@@ -1267,7 +1277,7 @@ $ curl -v --cacert ./ca_signing.crt https://$HOSTNAME:8443/ca/v2/securityDomain/
 | None
 | 200
 | ca, kra, ocsp, tks, tps
-|
+| `application/json`
 |
 
 7+|    
@@ -1275,7 +1285,8 @@ $ curl -v --cacert ./ca_signing.crt https://$HOSTNAME:8443/ca/v2/securityDomain/
 [%collapsible]
 ====
 ----
-$ curl -v --cacert ./ca_signing.crt https://$HOSTNAME:8443/ca/v2/securityDomain/hosts
+$ curl --cacert ./ca_signing.crt \
+    https://$HOSTNAME:8443/ca/v2/securityDomain/hosts
 [{"id":"CA pki.example.com 8443","Hostname":"pki.example.com","Port":"8080","SecurePort":"8443","SecureEEClientAuthPort":"8443","SecureAgentPort":"8443","SecureAdminPort":"8443","Clone":"FALSE","SubsystemName":"CA pki.example.com 8443","DomainManager":"TRUE"}]
 ----
 ====
@@ -1285,15 +1296,17 @@ $ curl -v --cacert ./ca_signing.crt https://$HOSTNAME:8443/ca/v2/securityDomain/
 | None
 | 204
 | ca, kra, ocsp, tks, tps
-|
-|
+| `application/json`
+| Security domain host json with `Hostname`, `Port`, `SecurePort`, `SecureEEClientAuthPort`, `SecureAgentPort`, `SecureAdminPort`, `Clone`, `SubsystemName` and `DomainManager`
 
 7+|    
 .Example
 [%collapsible]
 ====
 ----
-$ curl -v --cacert ./ca_signing.crt -b session_cookie --json '{"id":"CA pki2.example.com 8443","Hostname":"pki2.example.com","Port":"8080","SecurePort":"8443","SecureEEClientAuthPort":"8443","SecureAgentPort":"8443","SecureAdminPort":"8443","Clone":"TRUE","SubsystemName":"CA pki2.example.com 8443","DomainManager":"FALSE"}' -X PUT https://$HOSTNAME:8443/ca/v2/securityDomain/hosts
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    --json '{"id":"CA pki2.example.com 8443","Hostname":"pki2.example.com","Port":"8080","SecurePort":"8443","SecureEEClientAuthPort":"8443","SecureAgentPort":"8443","SecureAdminPort":"8443","Clone":"TRUE","SubsystemName":"CA pki2.example.com 8443","DomainManager":"FALSE"}' \
+    -X PUT https://$HOSTNAME:8443/ca/v2/securityDomain/hosts
 ----
 ====
 
@@ -1302,7 +1315,7 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie --json '{"id":"CA pki2.exa
 | None
 | 200
 | ca, kra, ocsp, tks, tps
-|
+| `application/json`
 |
 
 7+|    
@@ -1310,7 +1323,8 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie --json '{"id":"CA pki2.exa
 [%collapsible]
 ====
 ----
-$ curl -v --cacert ./ca_signing.crt https://$HOSTNAME:8443/ca/v2/securityDomain/hosts/CA%20pki.example.com%208443
+$ curl --cacert ./ca_signing.crt \
+    https://$HOSTNAME:8443/ca/v2/securityDomain/hosts/CA%20pki.example.com%208443
 {
   "id" : "CA pki.example.com 8443",
   "Hostname" : "pki.example.com",
@@ -1339,7 +1353,8 @@ $ curl -v --cacert ./ca_signing.crt https://$HOSTNAME:8443/ca/v2/securityDomain/
 [%collapsible]
 ====
 ----
-$ curl -v --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAME:8443/ca/v2/securityDomain/hosts/CA%20pki.example.com%208443
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    -X DELETE https://$HOSTNAME:8443/ca/v2/securityDomain/hosts/CA%20pki.example.com%208443
 ----
 ====
 
@@ -1348,7 +1363,7 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAM
 | hostname, subsystem
 | 200
 | ca, kra, ocsp, tks, tps
-|
+| `application/json`
 |
 
 7+|    
@@ -1356,7 +1371,8 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie -X DELETE https://$HOSTNAM
 [%collapsible]
 ====
 ----
-$ curl -v --cacert ./ca_signing.crt -b session_cookie "https://$HOSTNAME:8443/ca/v2/securityDomain/installToken?hostname=pki.example.com&subsystem=CA"
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    "https://$HOSTNAME:8443/ca/v2/securityDomain/installToken?hostname=pki.example.com&subsystem=CA"
 {
   "token" : "4984326538499940852"
 }
@@ -1368,7 +1384,7 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie "https://$HOSTNAME:8443/ca
 | start, size, filter
 | 200
 | ca, kra, ocsp, tks, tps
-|
+| `application/json`
 |
 
 7+|    
@@ -1376,7 +1392,8 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie "https://$HOSTNAME:8443/ca
 [%collapsible]
 ====
 ----
-$ curl -v --cacert ./ca_signing.crt -b session_cookie "https://$HOSTNAME:8443/ca/v2/selftests?start=2"
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    "https://$HOSTNAME:8443/ca/v2/selftests?start=2"
 {
   "total" : 3,
   "entries" : [ {
@@ -1395,15 +1412,16 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie "https://$HOSTNAME:8443/ca
 | action (run)
 | 204
 | ca, kra, ocsp, tks, tps
-|
-|
+| _No output_
+| _No input expected_
 
 7+|    
 .Example
 [%collapsible]
 ====
 ----
-$ curl -v --cacert ./ca_signing.crt -b session_cookie "https://$HOSTNAME:8443/ca/v2/selftests?action=run"
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    -X POST "https://$HOSTNAME:8443/ca/v2/selftests?action=run"
 ----
 ====
 
@@ -1412,7 +1430,7 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie "https://$HOSTNAME:8443/ca
 | None
 | 200
 | ca, kra, ocsp, tks, tps
-|
+| `application/json`
 |
 
 7+|    
@@ -1420,7 +1438,8 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie "https://$HOSTNAME:8443/ca
 [%collapsible]
 ====
 ----
-$ curl -v --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/selftests/CAValidity
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    https://$HOSTNAME:8443/ca/v2/selftests/CAValidity
 {
   "id" : "CAValidity",
   "enabledAtStartup" : false,
@@ -1435,15 +1454,16 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/
 | None
 | 200
 | ca, kra, ocsp, tks, tps
-|
-|
+| `application/json`
+| _No input expected_
 
 7+|    
 .Example
 [%collapsible]
 ====
 ----
-$ curl -v --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/selftests/run
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    -X POST https://$HOSTNAME:8443/ca/v2/selftests/run
 {
   "entries" : [ {
     "id" : "CAPresence",
@@ -1464,15 +1484,16 @@ $ curl -v --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/
 | None
 | 200
 | ca, kra, ocsp, tks, tps
-|
-|
+| `application/json`
+| _No input expected_
 
 7+|    
 .Example
 [%collapsible]
 ====
 ----
-$ curl -v --cacert ./ca_signing.crt -b session_cookie https://$HOSTNAME:8443/ca/v2/selftests/CAPresence/run
+$ curl --cacert ./ca_signing.crt -b session_cookie \
+    -X POST https://$HOSTNAME:8443/ca/v2/selftests/CAPresence/run
 {
   "id" : "CAPresence",
   "status" : "PASSED"
